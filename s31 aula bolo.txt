@@ -1,0 +1,18 @@
+1. Diferenças Básicas
+Android: Desenvolvido pelo Google, é um sistema aberto e personalizável, usado por diversas marcas (Samsung, Xiaomi, Motorola, etc.).
+iOS: Desenvolvido pela Apple, é um sistema fechado, disponível exclusivamente para dispositivos da marca (iPhone, iPad).
+2. Interface e Personalização
+Android: Interface altamente personalizável; permite alterar ícones, launchers, widgets e até instalar ROMs customizadas.
+iOS: Interface mais padronizada e fluida, mas com menor possibilidade de personalização.
+3. Aplicativos e Loja
+Android: Apps disponíveis na Google Play Store e também podem ser instalados via APK de fontes externas.
+iOS: Apps disponíveis apenas na App Store da Apple, com um controle mais rigoroso de segurança.
+4. Atualizações do Sistema
+Android: Atualizações variam entre fabricantes e modelos, nem todos os dispositivos recebem novas versões do sistema ao mesmo tempo.
+iOS: Atualizações são simultâneas para todos os dispositivos compatíveis, garantindo mais longevidade ao hardware.
+5. Segurança e Privacidade
+Android: Apesar de possuir medidas de segurança, é mais vulnerável a malwares, principalmente por permitir instalações externas.
+iOS: Tem um sistema mais fechado e seguro, com forte controle sobre apps e permissões.
+6. Integração com Outros Dispositivos
+Android: Boa integração com dispositivos de várias marcas, incluindo PCs com Windows e acessórios diversos.
+iOS: Melhor integração com o ecossistema Apple (Mac, iPad, Apple Watch, AirPods).

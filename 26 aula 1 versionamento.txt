@@ -1,0 +1,146 @@
+Passo 1: Configuração do Ambiente
+Primeiro, precisamos instalar o SDK da AWS, o boto3, e configurar as credenciais da AWS.
+
+Instalação do boto3: Você pode instalar o boto3 usando o comando:
+
+bash
+Copiar código
+pip install boto3
+Configuração das credenciais da AWS: É necessário ter as credenciais configuradas para poder interagir com o SQS. As credenciais podem ser configuradas com o comando:
+
+bash
+Copiar código
+aws configure
+Isso irá solicitar sua chave de acesso (AWS Access Key ID), chave secreta (AWS Secret Access Key), região e o formato de saída.
+
+Passo 2: Criação das Filas
+Vamos criar duas filas: uma padrão e uma FIFO.
+
+python
+Copiar código
+import boto3
+
+# Inicialize o cliente do SQS
+sqs = boto3.client('sqs', region_name='us-east-1')  # Escolha sua região
+
+# Criação da fila padrão
+response_standard = sqs.create_queue(
+    QueueName='standard_queue'
+)
+standard_queue_url = response_standard['QueueUrl']
+print(f"Fila Padrão criada: {standard_queue_url}")
+
+# Criação da fila FIFO
+response_fifo = sqs.create_queue(
+    QueueName='fifo_queue.fifo',
+    Attributes={
+        'FifoQueue': 'true',
+        'ContentBasedDeduplication': 'true'
+    }
+)
+fifo_queue_url = response_fifo['QueueUrl']
+print(f"Fila FIFO criada: {fifo_queue_url}")
+Passo 3: Envio de Mensagens
+Agora, vamos enviar algumas mensagens para cada fila. Para a fila FIFO, é necessário adicionar um MessageGroupId, que é usado para garantir que as mensagens sejam processadas na ordem correta dentro de um grupo.
+
+python
+Copiar código
+# Enviar mensagens para a fila padrão
+for i in range(5):
+    sqs.send_message(
+        QueueUrl=standard_queue_url,
+        MessageBody=f"Mensagem {i + 1} na fila padrão"
+    )
+
+# Enviar mensagens para a fila FIFO
+for i in range(5):
+    sqs.send_message(
+        QueueUrl=fifo_queue_url,
+        MessageBody=f"Mensagem {i + 1} na fila FIFO",
+        MessageGroupId="pedido"
+    )
+Passo 4: Recepção de Mensagens
+Agora, vamos receber as mensagens de ambas as filas.
+
+python
+Copiar código
+# Receber mensagens da fila padrão
+response_standard_receive = sqs.receive_message(
+    QueueUrl=standard_queue_url,
+    MaxNumberOfMessages=5,  # Recebe até 5 mensagens de uma vez
+    WaitTimeSeconds=10  # Espera por até 10 segundos por novas mensagens
+)
+
+# Exibir mensagens recebidas da fila padrão
+print("\nMensagens recebidas da fila padrão:")
+if 'Messages' in response_standard_receive:
+    for message in response_standard_receive['Messages']:
+        print(f"Mensagem: {message['Body']}")
+        # Excluir a mensagem após processamento
+        sqs.delete_message(
+            QueueUrl=standard_queue_url,
+            ReceiptHandle=message['ReceiptHandle']
+        )
+else:
+    print("Nenhuma mensagem recebida.")
+
+# Receber mensagens da fila FIFO
+response_fifo_receive = sqs.receive_message(
+    QueueUrl=fifo_queue_url,
+    MaxNumberOfMessages=5,
+    WaitTimeSeconds=10
+)
+
+# Exibir mensagens recebidas da fila FIFO
+print("\nMensagens recebidas da fila FIFO:")
+if 'Messages' in response_fifo_receive:
+    for message in response_fifo_receive['Messages']:
+        print(f"Mensagem: {message['Body']}")
+        # Excluir a mensagem após processamento
+        sqs.delete_message(
+            QueueUrl=fifo_queue_url,
+            ReceiptHandle=message['ReceiptHandle']
+        )
+else:
+    print("Nenhuma mensagem recebida.")
+Passo 5: Análise dos Resultados
+Depois de executar o script, podemos observar as diferenças de comportamento entre as filas padrão e FIFO.
+
+Fila Padrão:
+Não garante a ordem de entrega das mensagens. As mensagens podem ser entregues em uma ordem diferente da que foram enviadas.
+Se um erro ocorrer durante o recebimento de uma mensagem, a mesma mensagem pode ser processada novamente em um momento posterior.
+Fila FIFO:
+Garante que as mensagens sejam entregues na ordem exata em que foram enviadas (desde que pertençam ao mesmo grupo de mensagens com o mesmo MessageGroupId).
+As mensagens são entregues apenas uma vez e em ordem, se a MessageGroupId for a mesma.
+Limpeza
+Após o uso, podemos apagar as filas criadas para limpeza:
+
+python
+Copiar código
+# Apagar as filas após o teste
+sqs.delete_queue(QueueUrl=standard_queue_url)
+sqs.delete_queue(QueueUrl=fifo_queue_url)
+print("Filas apagadas.")
+Resultado Esperado
+Fila Padrão: A ordem das mensagens pode não ser a mesma em que foram enviadas.
+
+Exemplo de resultado:
+makefile
+Copiar código
+Mensagens recebidas da fila padrão:
+Mensagem: Mensagem 3 na fila padrão
+Mensagem: Mensagem 1 na fila padrão
+Mensagem: Mensagem 2 na fila padrão
+Mensagem: Mensagem 5 na fila padrão
+Mensagem: Mensagem 4 na fila padrão
+Fila FIFO: A ordem das mensagens será mantida, já que o MessageGroupId foi definido para todas as mensagens.
+
+Exemplo de resultado:
+yaml
+Copiar código
+Mensagens recebidas da fila FIFO:
+Mensagem: Mensagem 1 na fila FIFO
+Mensagem: Mensagem 2 na fila FIFO
+Mensagem: Mensagem 3 na fila FIFO
+Mensagem: Mensagem 4 na fila FIFO
+Mensagem: Mensagem 5 na fila FIFO

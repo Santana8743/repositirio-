@@ -1,0 +1,31 @@
+. Definição do Objetivo
+Objetivo: Melhorar a eficiência, a organização e a colaboração entre os membros do departamento, promovendo a entrega contínua e a visibilidade das tarefas em andamento.
+2. Introdução ao Kanban
+O que é Kanban: Kanban é um método visual que permite o gerenciamento do fluxo de trabalho ao limitar o trabalho em progresso (WIP) e otimizar a entrega.
+Por que Kanban?: É flexível, fácil de adaptar e permite que a equipe visualize o progresso de cada tarefa em tempo real, além de identificar e resolver gargalos rapidamente.
+3. Passos para Implementação
+Treinamento da Equipe:
+
+Realizar um workshop inicial para apresentar os conceitos de Kanban, suas práticas principais (visualização do trabalho, limite de WIP, gerenciamento do fluxo, políticas explícitas, feedback e melhorias contínuas).
+Explicar como funcionará o quadro Kanban, os limites de tarefas e a importância do fluxo de trabalho.
+Configuração do Quadro Kanban:
+
+Dividir o quadro em colunas que representam as etapas do fluxo de trabalho, como Backlog (tarefas a serem feitas), Em Andamento, Em Revisão e Concluído.
+Estabelecer limites de WIP para cada coluna, conforme a capacidade da equipe, para garantir que não haja sobrecarga de tarefas em nenhuma fase.
+Identificação e Priorização de Tarefas:
+
+Reunir a equipe para listar e priorizar todas as tarefas atuais no Backlog.
+Dividir as tarefas em entregas menores e priorizar de acordo com a importância e urgência.
+Acompanhamento Diário:
+
+Realizar reuniões diárias rápidas (stand-up meetings) para que cada membro compartilhe o status de suas tarefas, possíveis obstáculos e necessidades de apoio.
+Utilizar essa reunião para identificar gargalos e redirecionar tarefas, se necessário.
+Feedback e Melhoria Contínua:
+
+A cada duas semanas, realizar uma reunião de retrospectiva para avaliar o que funcionou bem e o que precisa ser ajustado.
+Analisar o fluxo de trabalho e a eficiência da equipe, ajustando os limites de WIP e outras práticas conforme necessário.
+4. Benefícios Esperados
+Transparência no Trabalho: Todos poderão visualizar o status de cada tarefa, promovendo uma maior comunicação e colaboração.
+Redução de Gargalos: Limites de WIP ajudam a identificar rapidamente onde ocorrem atrasos e onde redirecionar o foco da equipe.
+Aprimoramento Contínuo: As reuniões de retrospectiva permitirão um ajuste constante do processo, resultando em um ambiente de melhoria contínua.
+Maior Foco e Eficiência: A equipe se concentrará em menos tarefas ao mesmo tempo, promovendo mais qualidade e menos retrabalho.
